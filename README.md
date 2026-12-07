@@ -1,40 +1,32 @@
-# Aamzon-Deals
+# Aamzon Deals
 
-Django deal-scraping application that collects product offers from Slickdeals and displays saved results through a template-based frontend. Built as a university project using Django, Requests, Beautiful Soup, and SQLite.
+A small Django project that gathers product offers from Slickdeals and displays the saved results in a web page. It was built as a university project with Python, Django, Requests, Beautiful Soup, and SQLite.
 
-## Features
+## What it does
 
-- Extract deal titles, prices, stores, ratings, images, and source links.
-- Store collected offers in the Django `Products` model.
-- Render saved offers through the product listing page.
+- Collects deal titles, prices, stores, ratings, images, and source links.
+- Saves offers through the `Products` model.
+- Displays saved offers with the supplied page templates.
 
-## Project structure
+## Project files
 
-- `scrapper/` — models, views, routes, and database migrations.
-- `templates/` — listing and shared page templates.
-- `static/` — styles and images.
-- `db.sqlite3` — supplied development database.
+- `scrapper/` contains the models, views, routes, and migrations.
+- `templates/` contains the listing page and shared templates.
+- `static/` contains the styles and images.
+- `db.sqlite3` is the development database supplied with the project.
 
-## Technology
+## Run it locally
 
-Python and Django.
+The supplied archive is missing the `amznDeals` package. `manage.py` refers to `amznDeals.settings`, but the settings and project entry points are not included. Restore the original settings, URL configuration, and WSGI or ASGI files before trying to run the site.
 
-## Local setup
+After restoring those files, create a virtual environment, install the packages in `requirements.txt`, run the migrations, and start Django's development server. The dependency versions are not pinned, so check compatibility when installing them.
 
-The supplied archive is incomplete: `manage.py` references `amznDeals.settings`, but the `amznDeals` package is absent. Restore the original settings, URL configuration, and WSGI/ASGI entry points before running.
+The supplied SQLite database contains existing Django user and session records. It is included as requested and should be treated as a development database.
 
-Create a virtual environment, install `requirements.txt`, configure the restored settings, and run Django migrations before starting the development server. The supplied dependencies are unpinned; validate compatible versions in your development environment.
+## Hosting
 
-`db.sqlite3` is included as requested. It contains existing Django authentication and session records; treat it as a legacy development dataset, not a production database.
-
-## Deployment
-
-A server capable of running Python/Django is required. GitHub Pages cannot execute this application.
-
-## Repository contents
-
-Source files and supplied assets are retained. Generated build output and Python caches are excluded. Keep private credentials in local environment configuration.
+This application needs a host that can run Django. GitHub Pages only serves static files and cannot run the Python application.
 
 ## License
 
-No project license was supplied. Review ownership and third-party asset licenses before redistribution.
+No license file was included with the project. Confirm ownership and asset permissions before redistributing it.
