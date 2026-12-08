@@ -7,6 +7,7 @@ A small Django project that gathers product offers from Slickdeals and displays 
 - Collects deal titles, prices, stores, ratings, images, and source links.
 - Saves offers through the `Products` model.
 - Displays saved offers with the supplied page templates.
+- Tries to fetch and parse the current Slickdeals results when the homepage is requested. This depends on network access and the page markup staying compatible with the scraper.
 
 ## Project files
 
