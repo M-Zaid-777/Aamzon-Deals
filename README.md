@@ -18,11 +18,23 @@ A small Django project that gathers product offers from Slickdeals and displays 
 
 ## Run it locally
 
-The supplied archive is missing the `amznDeals` package. `manage.py` refers to `amznDeals.settings`, but the settings and project entry points are not included. Restore the original settings, URL configuration, and WSGI or ASGI files before trying to run the site.
+The supplied archive is missing the `amznDeals` package, so `manage.py` cannot load `amznDeals.settings`. Restore the Django project package or recreate the settings and root URL configuration. Register `scrapper` as an installed app, include `scrapper.urls` at the root, and configure Django to use `templates/`, `static/`, and SQLite.
 
-After restoring those files, create a virtual environment, install the packages in `requirements.txt`, run the migrations, and start Django's development server. The dependency versions are not pinned, so check compatibility when installing them.
+After restoring the project package, activate a Python virtual environment and run these commands:
+
+```sh
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/`. The dependencies in `requirements.txt` do not pin versions.
 
 The supplied SQLite database contains existing Django user and session records. It is included as requested and should be treated as a development database.
+
+## Known limitations
+
+The homepage refreshes offers during the page request. Live refresh still needs a corrected search URL and handling for missing fields or an unavailable Slickdeals response. Until that work is done, a refresh failure can also prevent the saved list from rendering.
 
 ## Hosting
 
